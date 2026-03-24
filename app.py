@@ -38,4 +38,4 @@ app.register_blueprint(main_router, url_prefix='/api')
 
 if __name__ == '__main__':
   # Use '0.0.0.0' to make the app accessible on the local network
-  app.run(host='0.0.0.0', port=os.getenv("SERVER_PORT", 5000) )
+  app.run(host='0.0.0.0', port=os.getenv("SERVER_PORT", 5003) )
