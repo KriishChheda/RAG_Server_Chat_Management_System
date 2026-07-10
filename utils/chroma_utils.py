@@ -51,7 +51,8 @@ class ChromaUtils:
             
             # Check if collection already exists
             existing_collections = self.chroma_client.list_collections()
-            collection_names = [col.name for col in existing_collections]
+            # ChromaDB 1.0+ returns strings directly
+            collection_names = [col if isinstance(col, str) else col.name for col in existing_collections]
             
             if collection_name in collection_names:
                 logger.info(f"Collection {collection_name} already exists")
@@ -369,7 +370,8 @@ class ChromaUtils:
             total_collections = 0
             
             for collection in all_collections:
-                collection_name = collection.name
+                # ChromaDB 1.0+ returns strings directly
+                collection_name = collection if isinstance(collection, str) else collection.name
                 
                 # Filter collections that end with '_docs' (our chat collections)
                 if collection_name.endswith('_docs'):

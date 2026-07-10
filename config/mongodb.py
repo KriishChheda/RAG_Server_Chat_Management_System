@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+import certifi
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 import logging
@@ -52,6 +53,7 @@ class MongoDBConnection:
         try:
             self._client = MongoClient(
                 MONGODB_URL,
+                tlsCAFile=certifi.where(),
                 retryWrites=True,
                 w='majority'  # Write concern
             )

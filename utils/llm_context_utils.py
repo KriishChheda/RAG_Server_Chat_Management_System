@@ -116,28 +116,34 @@ class LLMContextFormatter:
             assistant_response: Assistant's response text
             
         Returns:
-            List of citation objects
+            List of citation objects (deduplicated by source document)
         """
         try:
             citations = []
+            seen_documents = set()
             
             for i, context_item in enumerate(rag_context):
                 document = context_item.get("document", "")
                 text = context_item.get("text", "")
                 
+                # Skip if we already have a citation for this document
+                if not document or document in seen_documents:
+                    continue
+                
                 # Simple check if the context might be referenced in the response
                 # This is a basic implementation - could be improved with more sophisticated matching
-                if document and text and (
+                if text and (
                     document.lower() in assistant_response.lower() or 
                     any(word in assistant_response.lower() for word in text.lower().split()[:10])
                 ):
                     citations.append({
-                        "citationId": f"auto_citation_{i}",
+                        "citationId": f"auto_citation_{len(citations)}",
                         "source": document,
                         "text": text[:200] + "..." if len(text) > 200 else text,  # Truncate long text
                         "page": None,  # Could extract from metadata if available
                         "link": None   # Could be added if document links are available
                     })
+                    seen_documents.add(document)
             
             logger.info(f"[LLMContextFormatter] Extracted {len(citations)} citations")
             return citations

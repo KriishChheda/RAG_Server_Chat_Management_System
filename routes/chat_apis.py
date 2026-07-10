@@ -160,10 +160,6 @@ def add_prompt_to_chat(chat_id):
     except Exception as e:
         logger.error(f"[ChatAPI] Error processing prompt: {e}")
         return jsonify({'error': 'Internal server error'}), 500
-            
-    except Exception as e:
-        logger.error(f"[ChatAPI] Error adding prompt to chat: {e}")
-        return jsonify({'error': 'Internal server error'}), 500
 
 
 @chat_apis.route('/chats/<chat_id>/response', methods=['POST'])
@@ -498,7 +494,7 @@ def chat_health_check():
     }), 200
 
 
-@chat_apis.route('/chats/health', methods=['GET'])
+@chat_apis.route('/chats/health/detailed', methods=['GET'])
 def chatbot_health_check():
     """Health check for LangChain chatbot service components"""
     try:
