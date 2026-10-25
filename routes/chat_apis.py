@@ -228,6 +228,33 @@ def get_chat(chat_id):
         return jsonify({'error': 'Internal server error'}), 500
 
 
+@chat_apis.route('/chats/<chat_id>/title', methods=['PATCH', 'PUT'])
+def update_chat_title(chat_id):
+    """Update title for a specific chat"""
+    try:
+        data = request.get_json()
+        if not data or 'title' not in data:
+            return jsonify({'error': 'Title is required'}), 400
+        
+        title = data['title'].strip()
+        if not title:
+            return jsonify({'error': 'Title cannot be empty'}), 400
+            
+        success = ChatUtils.update_chat_title(chat_id, title)
+        if success:
+            return jsonify({
+                'message': 'Chat title updated successfully',
+                'chat_id': chat_id,
+                'title': title
+            }), 200
+        else:
+            return jsonify({'error': 'Chat not found'}), 404
+            
+    except Exception as e:
+        logger.error(f"[ChatAPI] Error updating chat title: {e}")
+        return jsonify({'error': 'Internal server error'}), 500
+
+
 @chat_apis.route('/chats/<chat_id>', methods=['DELETE'])
 def delete_chat(chat_id):
     """Delete a chat"""

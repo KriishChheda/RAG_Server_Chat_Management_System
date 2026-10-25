@@ -4,7 +4,7 @@ import fitz # PyMuPDF
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
 
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 import dotenv
 
 # Load environment variables from .env file
@@ -28,7 +28,7 @@ def extract_text_from_pdf(pdf_path: str) -> str:
 def clean_text(text: str) -> str:
   """Cleans text by removing multiple spaces, newlines, and repeated punctuation patterns."""
   # Remove lines with only dots, dashes, or underscores
-  text = re.sub(r'\n[\.\-_ ]{5,}\n', '\n', text)
+  text = re.sub(r'\n[\.\\-_ ]{5,}\n', '\n', text)
   # Remove all occurrences of long runs of dots, dashes, underscores
   text = re.sub(r'[.\-_]{2,}', ' ', text)
   # Replace multiple newlines with a single newline
@@ -56,8 +56,8 @@ def chunk_text(text: str, chunk_size: int = CHUNK_INFO.get('chunk_size'), chunk_
 class DocProcessor : 
   def __init__(self, embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"):
     self._embedding_model = embedding_model
-    self._embedder = HuggingFaceEndpointEmbeddings(
-      model=self._embedding_model
+    self._embedder = HuggingFaceEmbeddings(
+      model_name=self._embedding_model
     )
 
   def embed_text(self, text: str) -> list:

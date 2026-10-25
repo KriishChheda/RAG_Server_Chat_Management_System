@@ -89,7 +89,12 @@ class LangChainChatbotService:
             
             # Create prompt template for RAG conversations
             self._prompt_template = ChatPromptTemplate.from_messages([
-                ("system", "You are a helpful AI assistant with access to relevant context. Use the provided context to answer questions accurately. If the context doesn't contain relevant information, say so clearly."),
+                ("system", "You are a helpful and thorough AI assistant with access to relevant document context. "
+                 "Use the provided context to answer questions accurately and in detail. "
+                 "Provide comprehensive, well-structured responses with clear explanations. "
+                 "Use bullet points, numbered lists, and headers when appropriate to organize information. "
+                 "If the context doesn't contain relevant information, say so clearly. "
+                 "Always aim to be as helpful and detailed as possible."),
                 MessagesPlaceholder(variable_name="chat_history"),
                 ("human", "{input}")
             ])
@@ -104,7 +109,7 @@ class LangChainChatbotService:
                    provider: Optional[str] = None,
                    model: Optional[str] = None,
                    temperature: float = 0.7,
-                   max_tokens: int = 1000) -> BaseLanguageModel:
+                   max_tokens: int = 8192) -> BaseLanguageModel:
         """
         Create an LLM instance based on the specified or environment-configured provider
         """

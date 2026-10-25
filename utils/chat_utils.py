@@ -272,6 +272,34 @@ class ChatUtils:
             logger.error(f"[ChatUtils] Error deleting chat: {e}")
             return False
 
+    @staticmethod
+    def update_chat_title(chat_id: str, title: str) -> bool:
+        """
+        Update the title of a chat
+        
+        Args:
+            chat_id: Chat ObjectId as string
+            title: New chat title
+            
+        Returns:
+            True if successful, False if failed
+        """
+        try:
+            chats_collection = get_mongodb_collection('chats')
+            result = chats_collection.update_one(
+                {"_id": ObjectId(chat_id)},
+                {"$set": {"title": title, "updated_at": datetime.utcnow()}}
+            )
+            if result.matched_count > 0:
+                logger.info(f"[ChatUtils] Updated title for chat {chat_id} to '{title}'")
+                return True
+            else:
+                logger.warning(f"[ChatUtils] Chat {chat_id} not found for title update")
+                return False
+        except Exception as e:
+            logger.error(f"[ChatUtils] Error updating chat title: {e}")
+            return False
+
 
 # Default export
 __all__ = ['ChatUtils']

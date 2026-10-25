@@ -4,7 +4,7 @@ from typing import Dict, List, Any
 # from langchain_community.document_loaders import PyMuPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 import os
 import re
 import dotenv
@@ -31,9 +31,8 @@ class DocProcessor:
     def __init__(self, embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"):
         """Initialize the workflow with embedding model."""
         self.embedding_model = embedding_model
-        self.embedder = HuggingFaceEndpointEmbeddings(
-            model=self.embedding_model,
-            huggingfacehub_api_token=os.getenv('HUGGINGFACEHUB_API_TOKEN', None)  # Optional token for private models
+        self.embedder = HuggingFaceEmbeddings(
+            model_name=self.embedding_model
         )
         self.tokenizer = AutoTokenizer.from_pretrained(self.embedding_model)
 
@@ -298,9 +297,8 @@ def process_pdf_document(pdf_path: str, doc_name: str = None) -> Dict[str, Any]:
 def queryChroma(collection, query : str) : 
 
     # Use the same embedder as DocProcessor
-    embedder = HuggingFaceEndpointEmbeddings(
-        model="sentence-transformers/all-MiniLM-L6-v2",
-        huggingfacehub_api_token=os.getenv('HUGGINGFACEHUB_API_TOKEN', None)
+    embedder = HuggingFaceEmbeddings(
+        model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
     # Embed the query
     query_embedding = embedder.embed_query(query)

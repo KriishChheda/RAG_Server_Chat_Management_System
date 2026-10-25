@@ -13,7 +13,7 @@ from config.chroma import CHROMA_DB_PATH
 from config.mongodb import get_mongodb_collection
 from models.document import DocumentModel
 from utils.doc_workflow import DocProcessor
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 import dotenv
 import logging
 
@@ -30,9 +30,8 @@ class ChromaUtils:
         """Initialize ChromaUtils with ChromaDB client and embedder"""
         self.chroma_client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
         self.doc_processor = DocProcessor()
-        self.embedder = HuggingFaceEndpointEmbeddings(
-            model="sentence-transformers/all-MiniLM-L6-v2",
-            huggingfacehub_api_token=os.getenv('HUGGINGFACEHUB_API_TOKEN', None)
+        self.embedder = HuggingFaceEmbeddings(
+            model_name="sentence-transformers/all-MiniLM-L6-v2"
         )
 
     def create_chat_vector_db(self, chat_id: str) -> Dict[str, Any]:
